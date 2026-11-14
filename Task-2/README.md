@@ -222,7 +222,7 @@ The page shows the new MySQL server name and the message `nour: persistence test
 
 The app Pod name differs between the two browser screenshots (`webapp-api-5f69dc9776-9cmtx` before, `webapp-api-5f69dc9776-x8bbs` after), which shows the Service load-balancing between the 2 app replicas.
 
-[Sql-node-after](screenshots/17-mysql-node-after.png)
+![Sql-node-after](screenshots/17-mysql-node-after.png)
 ## Verification summary
 
 | # | Check | Result |
