@@ -223,19 +223,3 @@ The page shows the new MySQL server name and the message `nour: persistence test
 The app Pod name differs between the two browser screenshots (`webapp-api-5f69dc9776-9cmtx` before, `webapp-api-5f69dc9776-x8bbs` after), which shows the Service load-balancing between the 2 app replicas.
 
 ![Sql-node-after](screenshots/17-mysql-node-after.png)
-## Verification summary
-
-| # | Check | Result |
-|---|-------|--------|
-| 1 | Images loaded | `webapp-api:task2` and `webapp-mysql:task2` listed |
-| 2 | Secret and ConfigMap | DATA `3` and `5` |
-| 3 | PV and PVC bound | `Bound`, `2Gi` |
-| 4 | Deployments ready | `mysql 1/1`, `webapp-api 2/2` |
-| 5 | MySQL on the PV node | `1/1 Running` on `minikube-m02` |
-| 6 | App environment | `APP_TITLE`, `APP_ENV`, `MYSQL_HOST=mysql`, `MYSQL_PORT=3306`, `MYSQL_USER`, `MYSQL_PASSWORD` present |
-| 7 | Default data | 2 default messages in `webapp.messages` |
-| 8 | Ingress | class `nginx`, address assigned |
-| 9 | `/api/info` | `task2`, title from ConfigMap, `dev`, `db_host: mysql` |
-| 10 | Write a message | `{"id":3,"written_to":"mysql-6775b66bf6-bz9rr"}` |
-| 11 | Read messages | new message + 2 default messages |
-| 12 | Data survives a restart | new MySQL Pod `mysql-6775b66bf6-vlf8t` still returns message id 3 |
