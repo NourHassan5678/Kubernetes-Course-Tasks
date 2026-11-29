@@ -1,0 +1,9 @@
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: dev-user
+spec:
+  request: __BASE64_CSR__
+  signerName: kubernetes.io/kube-apiserver-client
+  usages:
+    - client auth
