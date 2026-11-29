@@ -385,8 +385,4 @@ Fix: `RUN chmod a-x /docker-entrypoint-initdb.d/*.sh` in `mysql/Dockerfile`, reb
 
 `kubectl exec ... -- ls /docker-entrypoint-initdb.d/` failed with `C:/Program Files/Git/docker-entrypoint-initdb.d/: No such file or directory`. Put `MSYS_NO_PATHCONV=1` in front of every command that passes a `/path` (for example `minikube ssh ... rm -rf /data/webapp-mysql` and check 7).
 
-**3. A read replica may restart once**
-
-A replica that starts before `mysql-write` is ready retries by itself, as the task says. When the final install was watched, all Pods showed `RESTARTS 0`.
-
 ---
