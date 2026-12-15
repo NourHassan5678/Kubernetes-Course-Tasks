@@ -35,16 +35,16 @@
 ## Screenshots
 
 ### 1. Argo CD UI (`Healthy` & `Synced`)
-[images/1.png]
+![whoami](images/1.png)
 
 ### 2. Zero-Downtime Release Loop (`task3` → `task5`)
-[images/7.png]
+![whoami](images/7.png)
 
 ### 3. Argo CD Self-Heal (Manual Scale to 5 → Reverted to 2/2)
-[images/2.png]
-[images/3.png]
+![whoami](images/2.png)
+![whoami](images/3.png)
 
 ### 4. Node Drain (`minikube-m03`) Without Downtime
-[images/4.png]
-[images/5.png]
-[images/6.png]
+![whoami](images/4.png)
+![whoami](images/5.png)
+![whoami](images/6.png)
