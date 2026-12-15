@@ -1,0 +1,51 @@
+# ---- webapp-api ---------------------------------------------------------
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+    pullPolicy: IfNotPresent      # image is loaded with `minikube image load`
+  containerPort: 8000
+  readinessPath: /ready
+  title: "hello in MLOPS MENA COMMUNITY"
+  env: "dev"
+  service:
+    port: 80
+  pdb:
+    minAvailable: 1
+
+# ---- MySQL --------------------------------------------------------------
+mysql:
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+  auth:                           # same values as your Task 2 Secret / ConfigMap
+    rootPassword: "rootpass123"
+    database: "webapp"
+    username: "webapp"
+    password: "webapp123"
+    replicationUser: "repl"
+    replicationPassword: "repl123"
+
+# ---- Storage ------------------------------------------------------------
+storage:
+  pv:
+    name: mysql-pv
+    size: 2Gi
+    hostPath: /data/webapp-mysql
+    nodeName: minikube-m02
+  pvc:
+    name: mysql-pvc
+    size: 2Gi
+  storageClassName: manual
+
+# ---- Ingress ------------------------------------------------------------
+ingress:
+  className: nginx
